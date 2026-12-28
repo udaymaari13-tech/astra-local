@@ -1,0 +1,28 @@
+name: Verify Astra Local
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Build and run offline checks
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Test demo and shared examples
+        run: node --test tests/demo.test.cjs
+      - name: Compile the desktop app
+        shell: cmd
+        run: call build.cmd
+      - name: Run the offline tests and validate the voice installer
+        shell: cmd
+        run: call Test-Astra.cmd quiet

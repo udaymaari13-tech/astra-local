@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Astra Local · Practice pad</title>
+<style>
+:root{color-scheme:light;--navy:#101f35;--ink:#13233a;--muted:#536678;--teal:#056855;--mint:#87f0ce;--line:#d6dfdf;--paper:#fff;--back:#f1f5f4;--text:Inter,"Segoe UI","Noto Sans Telugu","Nirmala UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{font:16px/1.52 var(--text);margin:0;background:var(--back);color:var(--ink);-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(1088px,91%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid #c9d6d6}
+.brand,.status,.row,.padtop,.meta,.btns,.options{display:flex;align-items:center;gap:10px}
+.brand{font-size:21px;letter-spacing:-1px;font-weight:750}.brand svg{width:35px;height:35px}.status{color:var(--teal);font-size:13px;font-weight:650;gap:7px}.status::before{content:"";width:7px;height:7px;background:#0e9b73;border-radius:100%}
+.hero{padding:40px 0 31px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.1vw,54px);font-weight:680;line-height:1.12;letter-spacing:-.055em}
+.hero p{color:var(--muted);font-size:17px;margin-top:12px;max-width:650px}
+button,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;font-weight:640;border-radius:10px;line-height:1.38;font-size:14px;padding:12px 16px;transition:background-color .15s,color .15s}
+button:hover{background:#e2eae8}button:disabled{cursor:default;opacity:.46}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #3699dd;outline-offset:3px}
+.reset{border:1px solid #bdccce;flex-shrink:0;display:flex;gap:8px;align-items:center;justify-content:center}
+.reset svg{width:16px;height:16px}
+.work{display:grid;grid-template-columns:1.05fr 1fr;border-radius:23px;background:var(--paper);box-shadow:0 12px 28px #152e3710,0 1px 2px #172d3112;overflow:hidden;border:1px solid #dce5e5}
+.left,.right{padding:clamp(23px,3.2vw,38px)}
+.meta{justify-content:space-between;margin-bottom:13px}
+.tag{font-size:11px;font-weight:750;color:var(--teal);letter-spacing:.12em;text-transform:uppercase}
+.options{gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.options button{background:#f3f6f6;color:#4e6171;border:1px solid #dce5e6;padding:8px 12px;border-radius:9px;font-size:13px;min-height:40px}
+.options button[aria-pressed=true],.options button:hover{border-color:#62b89f;background:#e0f7ef;color:#075e4f}
+textarea{width:100%;background:#fbfcfc;resize:vertical;line-height:1.68;padding:14px 15px;border:1px solid #b6c7ce;border-radius:12px;min-height:97px;display:block;font-size:18px}
+.count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.review{margin-top:13px;width:100%;font-weight:650;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 17px}
+.review:hover{background:#1e405f}
+.review span{font-size:18px;line-height:18px}
+.decision{border-top:1px solid var(--line);margin-top:26px;padding-top:23px}
+#label{font-size:14px;font-weight:700;letter-spacing:-.02em}
+#explanation{font-size:15px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap;margin:7px 0 0;min-height:45px}
+#explanation[data-ready=yes]{font-size:18px;font-weight:550;color:var(--ink)}
+#timer{font-size:13px;color:var(--teal);font-variant-numeric:tabular-nums}
+.btns{margin-top:15px}.approve{background:#00755c;color:#fff;flex:1}.approve:hover:enabled{background:#025c49}.cancel{border:1px solid #d5dfe1}
+.right{position:relative;isolation:isolate;overflow:hidden;color:white;background:radial-gradient(ellipse at 83% 0%,#193854 0%,transparent 62%),#101f35;display:flex;flex-direction:column}
+.orbit{position:absolute;z-index:-1;top:-80px;right:-30px;width:330px;opacity:.78}
+.right .tag{color:var(--mint)}
+.padtop{justify-content:space-between;margin-bottom:25px}
+.padtop span:last-child{font-size:12px;color:#bcd2e0}
+#pad{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;font-size:21px;line-height:1.72;letter-spacing:-.015em;font-weight:520;max-height:285px;min-height:180px;flex:1;padding:0 0 16px}
+#pad:empty:before{content:"Your text will appear here.";font-size:22px;color:#afc0d4;font-weight:430;letter-spacing:-.02em}
+#pad::after{content:"";display:inline-block;vertical-align:middle;height:1.12em;width:2px;background:var(--mint);margin-left:3px}
+.bottom{margin-top:auto;padding-top:19px;border-top:1px solid #ffffff36}
+#feedback{font-size:15px;margin:0 0 9px;color:#adf8df;font-weight:640}
+.bottom p{color:#c3d1df;font-size:14px;line-height:1.6}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+details{border-top:1px solid #c9d6d6;padding:17px 2px}
+summary{font-size:15px;font-weight:650;cursor:pointer}
+details p{margin-top:10px;color:var(--muted);font-size:14px}
+code{font:inherit;font-weight:650;color:var(--teal);overflow-wrap:anywhere}
+footer{padding:22px 0 32px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:780px){.work,.help{grid-template-columns:1fr}.help{gap:0}.hero{align-items:center;flex-wrap:wrap;padding:26px 0 22px}.hero p{font-size:15px}.left,.right{padding:24px}header{padding:16px 0}.brand{font-size:18px}.brand svg{width:30px;height:30px}.status{font-size:12px}#pad{min-height:100px;max-height:180px}.right{min-height:260px}.padtop{margin-bottom:16px}.btns button{font-size:14px}.reset{font-size:13px;padding:9px 14px}.decision{margin-top:20px;padding-top:18px}}
+@media(max-width:450px){main,header,footer{width:92%}.left,.right{padding:20px}.hero{gap:13px}.hero p{margin-top:8px}.options button{padding:8px 10px}.btns{gap:8px}.btns button{padding:12px 10px}.work{border-radius:18px}#pad:empty:before{font-size:19px}textarea{font-size:17px}.tag{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#10253a"/><path fill="#8af3d0" d="M20 5 Q22 18 35 20 Q22 22 20 35 Q18 22 5 20 Q18 18 20 5"/><circle cx="30" cy="10" r="2.1" fill="#fc99a8"/></svg>
+    Astra Local
+  </div>
+  <span class="status">Offline demo</span>
+</header>
+<main>
+  <div class="hero">
+    <div><h1>Try a quick command</h1><p>Choose a phrase in Telugu or English. Review exactly what Astra would type, then try it on the practice pad.</p></div>
+    <button class="reset" id="reset"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M3 5v6h6M3.5 10a9 9 0 1 1 2 8"/></svg>Reset demo</button>
+  </div>
+  <section class="work" aria-label="Practice in this page">
+    <div class="left">
+      <div class="meta"><label for="command" class="tag">01 &nbsp; Command</label><span class="count" id="count"></span></div>
+      <div class="options" role="group" aria-label="Example commands">
+        <button lang="te" data-example="రేపు మీటింగ్ ఉంది అని టైప్ చేయి" aria-pressed="true">తెలుగు</button>
+        <button data-example="type Hello from Astra!" aria-pressed="false">English</button>
+        <button data-example="type నమస్తే! See you at 5." aria-pressed="false">Mixed</button>
+        <button data-example="new line" aria-pressed="false">New line</button>
+      </div>
+      <textarea id="command" maxlength="1400" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Enter a one-line command">రేపు మీటింగ్ ఉంది అని టైప్ చేయి</textarea>
+      <button class="review" id="review">Review command <span aria-hidden="true">→</span></button>
+      <div class="decision">
+        <div class="meta"><span class="tag">02 &nbsp; Review</span><span id="timer"></span></div>
+        <div aria-live="polite" aria-atomic="true"><div id="label">Waiting for review</div>
+          <p id="explanation">Check the proposed text before it reaches the pad.</p>
+        </div>
+        <div class="btns">
+          <button class="approve" id="approve" disabled>Approve once</button>
+          <button class="cancel" id="discard" disabled>Discard</button>
+        </div>
+      </div>
+    </div>
+    <div class="right">
+      <svg class="orbit" viewBox="0 0 340 270" fill="none" aria-hidden="true">
+        <g transform="rotate(-24 195 132)" stroke="#77ccba" stroke-width=".8" stroke-opacity=".27"><ellipse cx="199" cy="114" rx="160" ry="69"/><ellipse cx="199" cy="114" rx="193" ry="86"/><ellipse cx="199" cy="114" rx="224" ry="104"/></g>
+        <path d="M225 160 Q227 172 239 174 Q227 176 225 188 Q223 176 211 174 Q223 172 225 160" fill="#a1f3db"/><circle cx="301" cy="126" r="3.5" fill="#ff99ac"/>
+      </svg>
+      <div class="padtop"><span class="tag">03 &nbsp; Practice pad</span><span id="edits">0 edits</span></div>
+      <div id="pad" role="log" aria-label="Practice pad text" tabindex="0"></div>
+      <div class="bottom"><div id="feedback" role="status">Ready to practice</div>
+        <p>This demo changes only the pad on this page. It has no access to your desktop, microphone or local models. Reset clears the pad.</p>
+      </div>
+    </div>
+  </section>
+  <div class="help">
+    <details><summary>What else can I try?</summary><p>Start a command with <code>type</code> or <code lang="te">రాయి</code>. You can also end a sentence with <code lang="te">అని టైప్ చేయి</code>. Approve <code lang="te">కొత్త లైన్</code> to add a line break. Edit a pending command to invalidate the old approval.</p></details>
+    <details><summary>How does the Windows app differ?</summary><p>Open <strong>Astra-Local-Guide.html</strong> from the extracted source folder. Windows starts in Dry run. You can pick a supported window, approve desktop input or install optional speech and vision models. This page only simulates typing and line breaks.</p></details>
+  </div>
+</main>
+<footer><span>Astra Local &nbsp; / &nbsp; 0.3.1 preview</span><span>Temporary pad &nbsp; · &nbsp; No installation required</span></footer>
+<noscript>Enable JavaScript to try the practice pad.</noscript>
+<script id="practice-engine">
+"use strict";
+function parseQuick(raw) {
+  if (typeof raw !== "string" || !raw.trim() || raw.length > 1400 || /[\r\n\u0085\u2028\u2029]/u.test(raw)) {
+    throw Error("Enter one short command on one line.");
+  }
+  const phrase = raw.trim();
+  const prefix = /^(?:type|write|టైప్ చేయి|రాయి)(?:\s*:\s*|\s+)(.+)$/iu;
+  const suffix = /^([^\r\n]+?)\s+(?:అని\s+)?(?:టైప్ చేయి|టైప్ చెయ్యి|టైప్ చేయండి|type చేయి|ani type chey|ani type cheyyi)[.!।]?$/iu;
+  const match = phrase.match(prefix) || phrase.match(suffix);
+  if (match) {
+    const text = match[1];
+    const visible = text.replace(/[\u200c\u200d]/gu,"");
+    if (!visible.trim() || text.length > 320 || /[\p{Cc}\p{Cs}\p{Cf}\p{Zp}\p{Zl}]/u.test(visible)) {
+      throw Error("Use one visible line of up to 320 UTF-16 units. Remove control and direction marks.");
+    }
+    return { kind: "type", text };
+  }
+  const key = phrase.toLowerCase().replace(/\s+/gu," ").replace(/[.!।]+$/u,"");
+  if (["kotta line","kotha line","కొత్త లైను","new line","కొత్త లైన్","కొత్త పంక్తి"].includes(key)) {
+    return { kind: "line", text: "\n" };
+  }
+  throw Error("This pad supports typing and new lines. Try “type Hello” or “కొత్త లైన్”.");
+}
+function makeGate() {
+  let pending = null;
+  return {
+    cancel() { pending = null; },
+    arm(value, now) {
+      pending = null;
+      const step = parseQuick(value);
+      pending = { step, value, start:now };
+      return step;
+    },
+    take(value, now) {
+      const old = pending;
+      pending = null;
+      if (!old || value !== old.value || now - old.start < 650 || now - old.start >= 45000) {
+        throw Error("This review is no longer valid. Review your command again.");
+      }
+      return old.step;
+    }
+  };
+}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const command = byId("command"), pad = byId("pad"), examples = [...document.querySelectorAll("[data-example]")];
+const approve = byId("approve"), discard = byId("discard"), gate = makeGate();
+let interval, edits = 0;
+function notice(title, body, ready = false) {
+  byId("label").textContent = title;
+  byId("explanation").textContent = body;
+  byId("explanation").dataset.ready = ready ? "yes" : "no";
+}
+function cancelReview() {
+  clearInterval(interval);
+  gate.cancel();
+  byId("timer").textContent = "";
+  approve.disabled = discard.disabled = true;
+}
+function updated() {
+  cancelReview();
+  byId("count").textContent = command.value.length + " / 1400";
+  examples.forEach(b => b.setAttribute("aria-pressed",String(b.dataset.example === command.value)));
+  notice("Waiting for review", "Check the proposed text before it reaches the pad.");
+  byId("feedback").textContent = edits ? "Ready for another command" : "Ready to practice";
+}
+examples.forEach(button => button.addEventListener("click",() => {
+  command.value = button.dataset.example;
+  updated();
+}));
+command.addEventListener("input", updated);
+byId("review").addEventListener("click",() => {
+  cancelReview();
+  const start = performance.now();
+  try {
+    const step = gate.arm(command.value, start);
+    notice(step.kind === "line" ? "Add a line break" : "Text to insert", step.kind === "line" ? "Start a new line in the practice pad." : step.text, true);
+    byId("feedback").textContent = "Waiting for your approval";
+    discard.disabled = false;
+    function tick() {
+      const age = performance.now() - start;
+      if (age >= 45000) {
+        cancelReview();
+        notice("Review expired", "Review the command again if you still want to try it.");
+        byId("feedback").textContent = "Pad unchanged";
+        return;
+      }
+      byId("timer").textContent = Math.ceil((45000 - age) / 1000) + "s left";
+      approve.disabled = age < 650;
+    }
+    tick();
+    interval = setInterval(tick, 100);
+  } catch (e) {
+    notice("Check the command", e.message);
+    byId("feedback").textContent = "Pad unchanged";
+  }
+});
+approve.addEventListener("click",() => {
+  try {
+    const step = gate.take(command.value, performance.now());
+    pad.textContent += step.text;
+    pad.scrollTop = pad.scrollHeight;
+    edits += 1;
+    byId("edits").textContent = edits + (edits === 1 ? " edit" : " edits");
+    notice("Applied once", "Try a new line or another language. Each edit needs a fresh review.");
+    byId("feedback").textContent = step.kind === "line" ? "New line added" : "Text added to this pad";
+  } catch (e) {
+    notice("Check the command", e.message);
+    byId("feedback").textContent = "Pad unchanged";
+  } finally { cancelReview(); }
+});
+function clearPending() {
+  cancelReview();
+  notice("Discarded", "Review again to prepare a new edit.");
+  byId("feedback").textContent = "Pad unchanged";
+}
+discard.addEventListener("click", clearPending);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !discard.disabled) clearPending(); });
+byId("reset").addEventListener("click", () => {
+  pad.textContent = ""; edits = 0;
+  byId("edits").textContent = "0 edits";
+  command.value = examples[0].dataset.example;
+  updated();
+});
+updated();
+</script>
+</body>
+</html>

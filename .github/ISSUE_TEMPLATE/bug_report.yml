@@ -1,0 +1,41 @@
+name: Report a problem
+description: Reproduce a crash, a refused command or an unexpected result.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use invented text and a blank Practice pad. Remove names, file paths, recordings,
+        screenshots and private details. For a security concern please see SECURITY.md first.
+  - type: input
+    id: version
+    attributes:
+      label: Astra version and Windows build
+      description: Include the display scale if the problem involves a window.
+    validations:
+      required: true
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Feature
+      options:
+        - Browser demo
+        - Build or setup
+        - Practice or quick command
+        - Window selection or review
+        - Local speech
+        - Local vision
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How can we reproduce it?
+      description: Include the steps, an invented example, the expected result and the actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: Which checks ran?
+      description: Share the first failing test name, or say which step prevented testing.

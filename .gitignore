@@ -1,0 +1,37 @@
+# Locally compiled desktop tools, models and downloads
+*.exe
+*.dll
+*.pdb
+*.zip
+*.partial
+*.bin
+*.gguf
+/Voice/
+[Bb]in/
+[Oo]bj/
+
+# Workstation settings, keys and private test data
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.pem
+*.key
+.env
+.env.*
+*.local
+*.log
+*.wav
+*.mp3
+*.mp4
+*.dmp
+[Ss]creenshots/
+[Rr]ecordings/
+[Tt]ranscripts/
+*.tmp
+*.bak
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini

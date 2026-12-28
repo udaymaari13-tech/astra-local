@@ -1,0 +1,19 @@
+name: Suggest a phrase
+description: Improve a Telugu, English or mixed-language quick command.
+title: "[Language] "
+body:
+  - type: input
+    id: sample
+    attributes:
+      label: What would you naturally say?
+      description: Use an invented example without private information.
+      placeholder: కొత్త లైన్
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: What single step should Astra show for review?
+      description: Include a similar phrase that should be rejected if possible.
+    validations:
+      required: true
